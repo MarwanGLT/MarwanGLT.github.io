@@ -54,6 +54,11 @@ header-drawer .menu-drawer__utility-links:empty{display:none}
     d.insertBefore(top,nav);
     d.appendChild(f);
   }
-  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build)}else{build()}
+  function start(){
+    build();
+    var q=false;
+    new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;build()})}).observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start)}else{start()}
 })();
 </script>
