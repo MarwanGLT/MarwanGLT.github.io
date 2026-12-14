@@ -1,0 +1,59 @@
+{%- assign pn_p = all_products['rouleau-anti-poils-lavable'] -%}
+{%- assign pn_duo = pn_p.variants[0] -%}
+<style>
+header-drawer .menu-drawer{background:#faf7f2!important;color:#1f2a23;display:flex;flex-direction:column;padding:0!important;overflow-y:auto}
+header-drawer .menu-drawer__close-button{position:absolute;top:14px;right:14px;left:auto;width:40px;height:40px;border-radius:50%;background:#fff;color:#3f5e4b;box-shadow:0 2px 8px rgba(31,42,35,.12);display:flex;align-items:center;justify-content:center;z-index:2}
+.pn-md-top{display:flex;align-items:center;padding:18px 20px 16px;border-bottom:1px solid #e7e0d4}
+.pn-md-top img{height:38px;width:auto;display:block}
+header-drawer .menu-drawer__navigation{padding:6px 20px 0!important;flex:0 0 auto}
+header-drawer .menu-drawer__menu{margin:0;padding:0}
+header-drawer .menu-drawer__list-item--flat{border-bottom:1px solid #e7e0d4}
+header-drawer .menu-drawer__menu-item--mainlist{display:flex!important;align-items:center;justify-content:space-between;padding:17px 2px!important;font-size:19px!important;line-height:1.25!important;font-weight:600!important;color:#3f5e4b!important;text-decoration:none}
+header-drawer .menu-drawer__menu-item--mainlist::after{content:"";width:8px;height:8px;border-right:2px solid #e07a3f;border-top:2px solid #e07a3f;transform:rotate(45deg);flex:0 0 auto;margin-right:4px}
+header-drawer .menu-drawer__menu-item--mainlist[aria-current="page"]{color:#e07a3f!important}
+header-drawer .menu-drawer__utility-links:empty{display:none}
+.pn-md-cta{padding:22px 20px 8px}
+.pn-md-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 10px rgba(31,42,35,.07);margin-bottom:12px;text-decoration:none;color:#1f2a23}
+.pn-md-card img{width:58px;height:58px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#f1ece3}
+.pn-md-card b{display:block;font-size:15px;color:#3f5e4b}
+.pn-md-card span{font-size:13px;color:#5b6b60}
+.pn-md-btn{display:block;text-align:center;background:#e07a3f;color:#fff!important;font-weight:700;font-size:16px;padding:15px 18px;border-radius:999px;text-decoration:none!important}
+.pn-md-trust{list-style:none;margin:18px 20px 26px;padding:14px 16px;background:#eef2ee;border-radius:14px}
+.pn-md-trust li{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.35;color:#2f4638;padding:6px 0}
+.pn-md-trust li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:#3f5e4b;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pn-md-mail{margin:-12px 20px 26px;font-size:13px;color:#5b6b60;text-align:center}
+.pn-md-mail a{color:#3f5e4b;font-weight:600}
+</style>
+<template id="pn-md-tpl">
+  <div class="pn-md-top"><img src="{{ 'poilnet-logo.png' | file_url }}" alt="Poilnet" width="160" height="38"></div>
+  <div class="pn-md-cta pn-md-bottom">
+    {%- if pn_p -%}
+    <a class="pn-md-card" href="{{ pn_p.url }}?variant={{ pn_duo.id }}">
+      {%- if pn_p.featured_image -%}<img src="{{ pn_p.featured_image | image_url: width: 160 }}" alt="" loading="lazy" width="58" height="58">{%- endif -%}
+      <div><b>Pack Duo · {{ pn_duo.price | money }}</b><span>2 rouleaux lavables, notre pack le plus choisi</span></div>
+    </a>
+    <a class="pn-md-btn" href="{{ pn_p.url }}?variant={{ pn_duo.id }}">Voir le Duo</a>
+    {%- endif -%}
+  </div>
+  <ul class="pn-md-trust pn-md-bottom">
+    <li>Livraison offerte en France</li>
+    <li>Satisfait ou remboursé 30 jours</li>
+    <li>Paiement 100 % sécurisé</li>
+    <li>Réponse en moins de 24 h</li>
+  </ul>
+  <p class="pn-md-mail pn-md-bottom">Une question ? <a href="mailto:serviceclient.poilnet@gmail.com">serviceclient.poilnet@gmail.com</a></p>
+</template>
+<script>
+(function(){
+  function build(){
+    var d=document.querySelector('header-drawer .menu-drawer'),t=document.getElementById('pn-md-tpl');
+    if(!d||!t||d.querySelector('.pn-md-top'))return;
+    var f=t.content.cloneNode(true);
+    var top=f.querySelector('.pn-md-top');
+    var nav=d.querySelector('.menu-drawer__navigation');
+    d.insertBefore(top,nav);
+    d.appendChild(f);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',build)}else{build()}
+})();
+</script>
