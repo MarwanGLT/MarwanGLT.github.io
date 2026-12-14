@@ -57,7 +57,7 @@ header-drawer .menu-drawer__utility-links:empty{display:none}
   function start(){
     build();
     var q=false;
-    new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;build()})}).observe(document.body,{childList:true,subtree:true});
+    new MutationObserver(function(){if(q)return;q=true;setTimeout(function(){q=false;build()},60)}).observe(document.body,{childList:true,subtree:true});
   }
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start)}else{start()}
 })();
